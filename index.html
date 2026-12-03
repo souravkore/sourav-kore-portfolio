@@ -1093,7 +1093,7 @@
               </div>
             </div>
 
-            <!-- Right Column: Working Contact Form (Netlify Forms + Direct Email Delivery) -->
+            <!-- Right Column: Public Contact Form (No Sign-In Required) -->
             <div class="lg:col-span-7">
               <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8">
                 <form
@@ -1168,49 +1168,88 @@
                     ></textarea>
                   </div>
 
+                  <!-- Loading Bar -->
+                  <div id="sheets-progress-wrap" class="hidden space-y-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4" aria-live="polite">
+                    <div class="flex items-center justify-between gap-4 text-xs">
+                      <span id="sheets-progress-label" class="font-medium text-slate-700 dark:text-slate-200">
+                        Sending message...
+                      </span>
+                      <span id="sheets-progress-percent" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                        0%
+                      </span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                      <div
+                        id="sheets-progress-bar"
+                        role="progressbar"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="0"
+                        style="width: 0%"
+                        class="h-full rounded-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-300 ease-out"
+                      ></div>
+                    </div>
+                  </div>
+
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-                    <div id="form-error-wrap" class="hidden space-y-2" role="alert">
+                    <div id="form-error-wrap" class="hidden space-y-1.5" role="alert">
                       <p id="form-error" class="text-xs font-medium text-rose-600 dark:text-rose-400"></p>
-                      <a
-                        id="mailto-fallback"
-                        href="mailto:souravkore@gmail.com"
-                        class="hidden inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 underline underline-offset-4 hover:text-emerald-600 dark:hover:text-emerald-300"
-                      >
-                        Send directly via your email app instead
-                      </a>
                     </div>
                     <button
                       id="submit-btn"
                       type="submit"
-                      class="sm:ml-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 disabled:opacity-60 disabled:cursor-not-allowed"
+                      class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      <span id="submit-btn-text">Send Message</span>
+                      <span id="submit-btn-text">Send</span>
                     </button>
                   </div>
                 </form>
 
                 <!-- Clean Submission Confirmation State -->
-                <div id="form-confirmation" class="hidden py-6 space-y-4" role="status" aria-live="polite">
+                <div id="form-confirmation" class="hidden py-6 space-y-5" role="status" aria-live="polite">
                   <div class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </div>
                   <div>
-                    <h3 class="text-lg font-semibold text-slate-950 dark:text-slate-50">
+                    <h3 id="confirmation-heading" class="text-lg font-semibold text-slate-950 dark:text-slate-50">
                       Message sent
                     </h3>
                     <p id="confirmation-detail" class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      Thank you for reaching out. Your message has been emailed to souravkore@gmail.com.
+                      Thank you for reaching out. Your message has been received.
                     </p>
                   </div>
-                  <button
-                    id="reset-form-btn"
-                    type="button"
-                    class="inline-flex items-center px-4 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                  >
-                    Send another message
-                  </button>
+
+                  <div id="confirmation-fallback-actions" class="hidden flex-wrap items-center gap-3">
+                    <a
+                      id="confirmation-gmail"
+                      href="https://mail.google.com/mail/?view=cm&to=souravkore@gmail.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    >
+                      <span>Open in Gmail</span>
+                    </a>
+                    <a
+                      id="confirmation-mailto"
+                      href="mailto:souravkore@gmail.com"
+                      target="_top"
+                      class="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    >
+                      <span>Open Email App</span>
+                    </a>
+                  </div>
+
+                  <div>
+                    <button
+                      id="reset-form-btn"
+                      type="button"
+                      class="inline-flex items-center px-4 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    >
+                      Send another message
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1407,11 +1446,33 @@
         var copyStatus = document.getElementById('copy-status');
         var copyResetTimer = null;
 
+        function copyTextToClipboard(text, onSuccess) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onSuccess).catch(fallback);
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+              document.execCommand('copy');
+              onSuccess();
+            } catch (e) {
+              showToast(text);
+            }
+            document.body.removeChild(temp);
+          }
+        }
+
         if (copyBtn) {
           copyBtn.addEventListener('click', function () {
-            var email = 'souravkore@gmail.com';
-
-            function onCopied() {
+            copyTextToClipboard('souravkore@gmail.com', function () {
               if (copyLabel) copyLabel.textContent = 'Copied!';
               if (copyIcon && copiedIcon) {
                 copyIcon.classList.add('hidden');
@@ -1427,46 +1488,34 @@
                 }
                 if (copyStatus) copyStatus.textContent = '';
               }, 2400);
-            }
-
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(email).then(onCopied).catch(fallbackCopy);
-            } else {
-              fallbackCopy();
-            }
-
-            function fallbackCopy() {
-              var temp = document.createElement('textarea');
-              temp.value = email;
-              temp.setAttribute('readonly', '');
-              temp.style.position = 'fixed';
-              temp.style.opacity = '0';
-              document.body.appendChild(temp);
-              temp.select();
-              try {
-                document.execCommand('copy');
-                onCopied();
-              } catch (e) {
-                showToast('Email: ' + email);
-              }
-              document.body.removeChild(temp);
-            }
+            });
           });
         }
 
-        // 8. Contact Form Mandatory Validation + Direct Email Delivery (FormSubmit + Netlify Forms)
+        // 8. Public Contact Form (No Sign-In Required) + Loading Bar + Google Apps Script Sheet & Email Hook
+        // Paste your deployed Google Apps Script Web App URL (from google-apps-script.gs) below:
+        var GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxTfOKM8feP-4MeUleXU8_ecfFg135_FtshH91X6Oi9XtltR1CuCtGPIZ0Pu6_0cINOeg/exec';
+
         var contactForm = document.getElementById('contact-form');
         var nameInput = document.getElementById('contact-name');
         var emailInput = document.getElementById('contact-email');
         var messageInput = document.getElementById('contact-message');
         var formConfirmation = document.getElementById('form-confirmation');
+        var confirmationHeading = document.getElementById('confirmation-heading');
         var confirmationDetail = document.getElementById('confirmation-detail');
+        var confirmationFallbackActions = document.getElementById('confirmation-fallback-actions');
+        var confirmationGmail = document.getElementById('confirmation-gmail');
+        var confirmationMailto = document.getElementById('confirmation-mailto');
         var submitBtn = document.getElementById('submit-btn');
         var submitBtnText = document.getElementById('submit-btn-text');
         var formErrorWrap = document.getElementById('form-error-wrap');
         var formError = document.getElementById('form-error');
-        var mailtoFallback = document.getElementById('mailto-fallback');
         var resetFormBtn = document.getElementById('reset-form-btn');
+
+        var progressWrap = document.getElementById('sheets-progress-wrap');
+        var progressLabel = document.getElementById('sheets-progress-label');
+        var progressPercent = document.getElementById('sheets-progress-percent');
+        var progressBar = document.getElementById('sheets-progress-bar');
 
         var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -1482,22 +1531,52 @@
         function clearError() {
           if (formErrorWrap) formErrorWrap.classList.add('hidden');
           if (formError) formError.textContent = '';
-          if (mailtoFallback) mailtoFallback.classList.add('hidden');
         }
 
-        function showError(message, showMailto, senderName, senderEmail, senderMessage) {
+        function showError(message) {
           if (formErrorWrap) formErrorWrap.classList.remove('hidden');
           if (formError) formError.textContent = message;
-          if (mailtoFallback) {
-            if (showMailto) {
-              var subject = encodeURIComponent('Portfolio Inquiry from ' + (senderName || 'Visitor'));
-              var body = encodeURIComponent(
-                'Name: ' + (senderName || '') + '\nEmail: ' + (senderEmail || '') + '\n\nMessage:\n' + (senderMessage || '')
-              );
-              mailtoFallback.setAttribute('href', 'mailto:souravkore@gmail.com?subject=' + subject + '&body=' + body);
-              mailtoFallback.classList.remove('hidden');
+        }
+
+        function setProgress(percent, labelText) {
+          if (progressWrap) progressWrap.classList.remove('hidden');
+          if (progressLabel && labelText) progressLabel.textContent = labelText;
+          if (progressPercent) progressPercent.textContent = percent + '%';
+          if (progressBar) {
+            progressBar.style.width = percent + '%';
+            progressBar.setAttribute('aria-valuenow', String(percent));
+          }
+        }
+
+        function hideProgress() {
+          if (progressWrap) progressWrap.classList.add('hidden');
+          if (progressBar) {
+            progressBar.style.width = '0%';
+            progressBar.setAttribute('aria-valuenow', '0');
+          }
+          if (progressPercent) progressPercent.textContent = '0%';
+        }
+
+        function showConfirmation(heading, detail, showFallbackLinks, senderName, senderEmail, senderMessage) {
+          if (contactForm) contactForm.classList.add('hidden');
+          if (formConfirmation) formConfirmation.classList.remove('hidden');
+          if (confirmationHeading) confirmationHeading.textContent = heading;
+          if (confirmationDetail) confirmationDetail.textContent = detail;
+          if (confirmationFallbackActions) {
+            if (showFallbackLinks) {
+              var subject = encodeURIComponent('Portfolio Inquiry from ' + senderName);
+              var body = encodeURIComponent('Name: ' + senderName + '\nEmail: ' + senderEmail + '\n\nMessage:\n' + senderMessage);
+              if (confirmationGmail) {
+                confirmationGmail.setAttribute('href', 'https://mail.google.com/mail/?view=cm&fs=1&to=souravkore@gmail.com&su=' + subject + '&body=' + body);
+              }
+              if (confirmationMailto) {
+                confirmationMailto.setAttribute('href', 'mailto:souravkore@gmail.com?subject=' + subject + '&body=' + body);
+              }
+              confirmationFallbackActions.classList.remove('hidden');
+              confirmationFallbackActions.classList.add('flex');
             } else {
-              mailtoFallback.classList.add('hidden');
+              confirmationFallbackActions.classList.add('hidden');
+              confirmationFallbackActions.classList.remove('flex');
             }
           }
         }
@@ -1530,31 +1609,44 @@
 
             if (!senderName || senderName.length < 2) {
               setFieldInvalid(nameInput, true);
-              showError('Please enter your name (at least 2 characters).', false);
+              showError('Please enter your name (at least 2 characters).');
               if (nameInput) nameInput.focus();
               return;
             }
 
             if (!senderEmail || !emailRegex.test(senderEmail)) {
               setFieldInvalid(emailInput, true);
-              showError('Please enter a valid email address.', false);
+              showError('Please enter a valid email address.');
               if (emailInput) emailInput.focus();
               return;
             }
 
             if (!senderMessage || senderMessage.length < 5) {
               setFieldInvalid(messageInput, true);
-              showError('Please enter a message (at least 5 characters).', false);
+              showError('Please enter a message (at least 5 characters).');
               if (messageInput) messageInput.focus();
               return;
             }
 
+            var now = new Date();
+            var dateStr = now.toLocaleDateString('en-CA');
+            var timeStr = now.toLocaleTimeString('en-US', {
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: true,
+            });
+
             if (submitBtn) submitBtn.disabled = true;
             if (submitBtnText) submitBtnText.textContent = 'Sending...';
+            setProgress(25, 'Preparing message...');
 
-            // 1) Also submit to Netlify Forms when hosted on Netlify
             var host = window.location.hostname || '';
-            var isNetlifyHost = host.indexOf('netlify') !== -1 || (host !== 'localhost' && host !== '127.0.0.1' && host.indexOf('run.app') === -1);
+            var isNetlifyHost =
+              host.indexOf('netlify') !== -1 ||
+              (host !== 'localhost' && host !== '127.0.0.1' && host.indexOf('run.app') === -1 && window.location.protocol !== 'file:');
+
+            // Also submit to Netlify Forms if hosted on Netlify
             if (isNetlifyHost) {
               var netlifyBody = new URLSearchParams();
               netlifyBody.append('form-name', 'contact');
@@ -1568,88 +1660,77 @@
               }).catch(function () {});
             }
 
-            // 2) Send direct email to souravkore@gmail.com via FormSubmit AJAX endpoint
-            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            var timeoutId = controller
-              ? setTimeout(function () {
-                  controller.abort();
-                }, 15000)
-              : null;
-
-            fetch('https://formsubmit.co/ajax/souravkore@gmail.com', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Accept: 'application/json',
-              },
-              body: JSON.stringify({
-                name: senderName,
-                email: senderEmail,
-                message: senderMessage,
-                _subject: 'Portfolio Inquiry from ' + senderName,
-                _replyto: senderEmail,
-                _template: 'table',
-              }),
-              signal: controller ? controller.signal : undefined,
-            })
-              .then(function (response) {
-                return response.json().then(function (data) {
-                  return { ok: response.ok, data: data };
-                });
+            if (GOOGLE_SHEET_WEBHOOK_URL) {
+              setProgress(55, 'Sending message...');
+              fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                  date: dateStr,
+                  time: timeStr,
+                  name: senderName,
+                  email: senderEmail,
+                  message: senderMessage,
+                }),
               })
-              .then(function (result) {
-                if (timeoutId) clearTimeout(timeoutId);
-                var data = result.data || {};
-                var isSuccess = result.ok && (data.success === true || data.success === 'true');
-
-                if (isSuccess) {
-                  contactForm.classList.add('hidden');
-                  formConfirmation.classList.remove('hidden');
-                  if (confirmationDetail) {
-                    confirmationDetail.textContent =
-                      'Thank you, ' +
-                      senderName +
-                      '. Your message (' +
-                      senderEmail +
-                      ') has been emailed directly to souravkore@gmail.com.';
+                .then(function (res) {
+                  setProgress(85, 'Finalizing delivery...');
+                  return res.text().then(function (txt) {
+                    try {
+                      return { ok: res.ok, data: JSON.parse(txt) };
+                    } catch (e) {
+                      return { ok: res.ok, data: { status: res.ok ? 'success' : 'error' } };
+                    }
+                  });
+                })
+                .then(function (result) {
+                  if (!result.ok || (result.data && result.data.status === 'error')) {
+                    throw new Error((result.data && result.data.message) || 'Message could not be sent.');
                   }
-                  contactForm.reset();
-                  return;
-                }
+                  setProgress(100, 'Message sent!');
+                  setTimeout(function () {
+                    hideProgress();
+                    showConfirmation(
+                      'Message sent',
+                      'Thank you, ' + senderName + '. Your message has been received. Sourav will get back to you soon.',
+                      false
+                    );
+                    contactForm.reset();
+                  }, 350);
+                })
+                .catch(function (err) {
+                  hideProgress();
+                  showError((err && err.message) || 'Unable to send your message right now. Please try again or email souravkore@gmail.com.');
+                })
+                .finally(function () {
+                  if (submitBtn) submitBtn.disabled = false;
+                  if (submitBtnText) submitBtnText.textContent = 'Send';
+                });
+              return;
+            }
 
-                var msg = String(data.message || '');
-                if (msg.toLowerCase().indexOf('activat') !== -1) {
-                  showError(
-                    'First-time setup: a one-time FormSubmit activation link was just sent to souravkore@gmail.com. Open your inbox (or spam), click "Activate Form", and submit once more.',
-                    true,
-                    senderName,
-                    senderEmail,
-                    senderMessage
-                  );
-                } else {
-                  showError(
-                    msg || 'Unable to deliver email automatically right now. Please use the email app link below or email souravkore@gmail.com directly.',
-                    true,
-                    senderName,
-                    senderEmail,
-                    senderMessage
-                  );
-                }
-              })
-              .catch(function () {
-                if (timeoutId) clearTimeout(timeoutId);
-                showError(
-                  'Could not reach the email delivery service from this browser. Use the link below to send via your email app or write directly to souravkore@gmail.com.',
+            // Webhook URL not yet configured in GOOGLE_SHEET_WEBHOOK_URL
+            setTimeout(function () {
+              setProgress(100, 'Ready');
+              setTimeout(function () {
+                hideProgress();
+                if (submitBtn) submitBtn.disabled = false;
+                if (submitBtnText) submitBtnText.textContent = 'Send';
+                showConfirmation(
+                  isNetlifyHost ? 'Message submitted' : 'Google Sheet webhook setup needed',
+                  isNetlifyHost
+                    ? 'Thank you, ' +
+                      senderName +
+                      '. Your inquiry was recorded by Netlify Forms. To also append rows to your Google Sheet and send a Google email alert automatically, paste your deployed Apps Script URL into GOOGLE_SHEET_WEBHOOK_URL in index.html.'
+                    : 'To save visitor messages directly to your Google Sheet (with Date & Time columns) and trigger a Google email without visitor sign-in, deploy google-apps-script.gs once at script.google.com and paste its Web App URL into GOOGLE_SHEET_WEBHOOK_URL in index.html. Meanwhile, use Gmail or your email app below.',
                   true,
                   senderName,
                   senderEmail,
                   senderMessage
                 );
-              })
-              .finally(function () {
-                if (submitBtn) submitBtn.disabled = false;
-                if (submitBtnText) submitBtnText.textContent = 'Send Message';
-              });
+                contactForm.reset();
+              }, 300);
+            }, 350);
           });
         }
 
@@ -1658,6 +1739,7 @@
             formConfirmation.classList.add('hidden');
             contactForm.classList.remove('hidden');
             clearError();
+            hideProgress();
           });
         }
       })();
