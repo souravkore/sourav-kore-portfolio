@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://souravkore.netlify.app/sitemap.xml
