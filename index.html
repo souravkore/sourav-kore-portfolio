@@ -1093,7 +1093,7 @@
               </div>
             </div>
 
-            <!-- Right Column: Working Netlify Form -->
+            <!-- Right Column: Working Contact Form (Netlify Forms + Direct Email Delivery) -->
             <div class="lg:col-span-7">
               <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8">
                 <form
@@ -1102,6 +1102,7 @@
                   method="POST"
                   data-netlify="true"
                   netlify-honeypot="bot-field"
+                  novalidate
                   class="space-y-5"
                 >
                   <input type="hidden" name="form-name" value="contact" />
@@ -1112,31 +1113,38 @@
                     </label>
                   </p>
 
+                  <p class="text-xs text-slate-500 dark:text-slate-400">
+                    All fields marked with <span class="text-rose-500 font-semibold" aria-hidden="true">*</span> are mandatory.
+                  </p>
+
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label for="contact-name" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                        Name
+                        Name <span class="text-rose-500" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="contact-name"
                         name="name"
                         type="text"
                         required
+                        aria-required="true"
+                        minlength="2"
                         autocomplete="name"
-                        placeholder="Your name"
+                        placeholder="Your full name"
                         class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
                       />
                     </div>
 
                     <div>
                       <label for="contact-email" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                        Email
+                        Email <span class="text-rose-500" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="contact-email"
                         name="email"
                         type="email"
                         required
+                        aria-required="true"
                         autocomplete="email"
                         placeholder="you@company.com"
                         class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
@@ -1146,24 +1154,35 @@
 
                   <div>
                     <label for="contact-message" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                      Message
+                      Message <span class="text-rose-500" aria-hidden="true">*</span>
                     </label>
                     <textarea
                       id="contact-message"
                       name="message"
                       rows="5"
                       required
+                      aria-required="true"
+                      minlength="5"
                       placeholder="Share details about your role, project, or engineering requirements..."
                       class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors resize-y"
                     ></textarea>
                   </div>
 
-                  <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
-                    <p id="form-error" class="text-xs text-rose-600 dark:text-rose-400 hidden" role="alert"></p>
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                    <div id="form-error-wrap" class="hidden space-y-2" role="alert">
+                      <p id="form-error" class="text-xs font-medium text-rose-600 dark:text-rose-400"></p>
+                      <a
+                        id="mailto-fallback"
+                        href="mailto:souravkore@gmail.com"
+                        class="hidden inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 underline underline-offset-4 hover:text-emerald-600 dark:hover:text-emerald-300"
+                      >
+                        Send directly via your email app instead
+                      </a>
+                    </div>
                     <button
                       id="submit-btn"
                       type="submit"
-                      class="ml-auto inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 disabled:opacity-60 disabled:cursor-not-allowed"
+                      class="sm:ml-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       <span id="submit-btn-text">Send Message</span>
                     </button>
@@ -1179,10 +1198,10 @@
                   </div>
                   <div>
                     <h3 class="text-lg font-semibold text-slate-950 dark:text-slate-50">
-                      Message received
+                      Message sent
                     </h3>
                     <p id="confirmation-detail" class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      Thank you for reaching out. Your inquiry has been recorded, and Sourav will respond shortly.
+                      Thank you for reaching out. Your message has been emailed to souravkore@gmail.com.
                     </p>
                   </div>
                   <button
@@ -1435,65 +1454,197 @@
           });
         }
 
-        // 8. Netlify Form Submission with Confirmation State
+        // 8. Contact Form Mandatory Validation + Direct Email Delivery (FormSubmit + Netlify Forms)
         var contactForm = document.getElementById('contact-form');
+        var nameInput = document.getElementById('contact-name');
+        var emailInput = document.getElementById('contact-email');
+        var messageInput = document.getElementById('contact-message');
         var formConfirmation = document.getElementById('form-confirmation');
         var confirmationDetail = document.getElementById('confirmation-detail');
         var submitBtn = document.getElementById('submit-btn');
         var submitBtnText = document.getElementById('submit-btn-text');
+        var formErrorWrap = document.getElementById('form-error-wrap');
         var formError = document.getElementById('form-error');
+        var mailtoFallback = document.getElementById('mailto-fallback');
         var resetFormBtn = document.getElementById('reset-form-btn');
+
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        function setFieldInvalid(el, invalid) {
+          if (!el) return;
+          el.setAttribute('aria-invalid', String(invalid));
+          el.classList.toggle('border-rose-500', invalid);
+          el.classList.toggle('dark:border-rose-500', invalid);
+          el.classList.toggle('border-slate-300', !invalid);
+          el.classList.toggle('dark:border-slate-700', !invalid);
+        }
+
+        function clearError() {
+          if (formErrorWrap) formErrorWrap.classList.add('hidden');
+          if (formError) formError.textContent = '';
+          if (mailtoFallback) mailtoFallback.classList.add('hidden');
+        }
+
+        function showError(message, showMailto, senderName, senderEmail, senderMessage) {
+          if (formErrorWrap) formErrorWrap.classList.remove('hidden');
+          if (formError) formError.textContent = message;
+          if (mailtoFallback) {
+            if (showMailto) {
+              var subject = encodeURIComponent('Portfolio Inquiry from ' + (senderName || 'Visitor'));
+              var body = encodeURIComponent(
+                'Name: ' + (senderName || '') + '\nEmail: ' + (senderEmail || '') + '\n\nMessage:\n' + (senderMessage || '')
+              );
+              mailtoFallback.setAttribute('href', 'mailto:souravkore@gmail.com?subject=' + subject + '&body=' + body);
+              mailtoFallback.classList.remove('hidden');
+            } else {
+              mailtoFallback.classList.add('hidden');
+            }
+          }
+        }
+
+        [nameInput, emailInput, messageInput].forEach(function (field) {
+          if (!field) return;
+          field.addEventListener('input', function () {
+            setFieldInvalid(field, false);
+            clearError();
+          });
+        });
 
         if (contactForm && formConfirmation) {
           contactForm.addEventListener('submit', function (event) {
             event.preventDefault();
+            clearError();
 
-            if (formError) {
-              formError.classList.add('hidden');
-              formError.textContent = '';
+            var botField = contactForm.querySelector('input[name="bot-field"]');
+            if (botField && botField.value) {
+              return;
             }
 
-            var formData = new FormData(contactForm);
-            var senderName = String(formData.get('name') || '').trim();
-            var senderEmail = String(formData.get('email') || '').trim();
+            var senderName = nameInput ? nameInput.value.trim() : '';
+            var senderEmail = emailInput ? emailInput.value.trim() : '';
+            var senderMessage = messageInput ? messageInput.value.trim() : '';
+
+            setFieldInvalid(nameInput, false);
+            setFieldInvalid(emailInput, false);
+            setFieldInvalid(messageInput, false);
+
+            if (!senderName || senderName.length < 2) {
+              setFieldInvalid(nameInput, true);
+              showError('Please enter your name (at least 2 characters).', false);
+              if (nameInput) nameInput.focus();
+              return;
+            }
+
+            if (!senderEmail || !emailRegex.test(senderEmail)) {
+              setFieldInvalid(emailInput, true);
+              showError('Please enter a valid email address.', false);
+              if (emailInput) emailInput.focus();
+              return;
+            }
+
+            if (!senderMessage || senderMessage.length < 5) {
+              setFieldInvalid(messageInput, true);
+              showError('Please enter a message (at least 5 characters).', false);
+              if (messageInput) messageInput.focus();
+              return;
+            }
 
             if (submitBtn) submitBtn.disabled = true;
             if (submitBtnText) submitBtnText.textContent = 'Sending...';
 
-            var encoded = new URLSearchParams();
-            formData.forEach(function (value, key) {
-              encoded.append(key, String(value));
-            });
+            // 1) Also submit to Netlify Forms when hosted on Netlify
+            var host = window.location.hostname || '';
+            var isNetlifyHost = host.indexOf('netlify') !== -1 || (host !== 'localhost' && host !== '127.0.0.1' && host.indexOf('run.app') === -1);
+            if (isNetlifyHost) {
+              var netlifyBody = new URLSearchParams();
+              netlifyBody.append('form-name', 'contact');
+              netlifyBody.append('name', senderName);
+              netlifyBody.append('email', senderEmail);
+              netlifyBody.append('message', senderMessage);
+              fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: netlifyBody.toString(),
+              }).catch(function () {});
+            }
 
-            fetch('/', {
+            // 2) Send direct email to souravkore@gmail.com via FormSubmit AJAX endpoint
+            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timeoutId = controller
+              ? setTimeout(function () {
+                  controller.abort();
+                }, 15000)
+              : null;
+
+            fetch('https://formsubmit.co/ajax/souravkore@gmail.com', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-              body: encoded.toString(),
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+              },
+              body: JSON.stringify({
+                name: senderName,
+                email: senderEmail,
+                message: senderMessage,
+                _subject: 'Portfolio Inquiry from ' + senderName,
+                _replyto: senderEmail,
+                _template: 'table',
+              }),
+              signal: controller ? controller.signal : undefined,
             })
-              .then(function () {
-                contactForm.classList.add('hidden');
-                formConfirmation.classList.remove('hidden');
-                if (confirmationDetail && senderName) {
-                  confirmationDetail.textContent =
-                    'Thank you, ' +
-                    senderName +
-                    '. Your message (' +
-                    senderEmail +
-                    ') has been submitted. Sourav will get back to you soon.';
+              .then(function (response) {
+                return response.json().then(function (data) {
+                  return { ok: response.ok, data: data };
+                });
+              })
+              .then(function (result) {
+                if (timeoutId) clearTimeout(timeoutId);
+                var data = result.data || {};
+                var isSuccess = result.ok && (data.success === true || data.success === 'true');
+
+                if (isSuccess) {
+                  contactForm.classList.add('hidden');
+                  formConfirmation.classList.remove('hidden');
+                  if (confirmationDetail) {
+                    confirmationDetail.textContent =
+                      'Thank you, ' +
+                      senderName +
+                      '. Your message (' +
+                      senderEmail +
+                      ') has been emailed directly to souravkore@gmail.com.';
+                  }
+                  contactForm.reset();
+                  return;
                 }
-                contactForm.reset();
+
+                var msg = String(data.message || '');
+                if (msg.toLowerCase().indexOf('activat') !== -1) {
+                  showError(
+                    'First-time setup: a one-time FormSubmit activation link was just sent to souravkore@gmail.com. Open your inbox (or spam), click "Activate Form", and submit once more.',
+                    true,
+                    senderName,
+                    senderEmail,
+                    senderMessage
+                  );
+                } else {
+                  showError(
+                    msg || 'Unable to deliver email automatically right now. Please use the email app link below or email souravkore@gmail.com directly.',
+                    true,
+                    senderName,
+                    senderEmail,
+                    senderMessage
+                  );
+                }
               })
               .catch(function () {
-                // Static preview fallback when not yet hosted on Netlify
-                contactForm.classList.add('hidden');
-                formConfirmation.classList.remove('hidden');
-                if (confirmationDetail && senderName) {
-                  confirmationDetail.textContent =
-                    'Thank you, ' +
-                    senderName +
-                    '. Your message is ready—once deployed to Netlify, form entries deliver directly to your Netlify dashboard, or you can email souravkore@gmail.com directly.';
-                }
-                contactForm.reset();
+                if (timeoutId) clearTimeout(timeoutId);
+                showError(
+                  'Could not reach the email delivery service from this browser. Use the link below to send via your email app or write directly to souravkore@gmail.com.',
+                  true,
+                  senderName,
+                  senderEmail,
+                  senderMessage
+                );
               })
               .finally(function () {
                 if (submitBtn) submitBtn.disabled = false;
@@ -1506,6 +1657,7 @@
           resetFormBtn.addEventListener('click', function () {
             formConfirmation.classList.add('hidden');
             contactForm.classList.remove('hidden');
+            clearError();
           });
         }
       })();
